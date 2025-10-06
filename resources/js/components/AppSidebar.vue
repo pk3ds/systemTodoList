@@ -14,14 +14,27 @@ import {
 import { dashboard } from '@/routes';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
-import { BookOpen, Folder, LayoutGrid } from 'lucide-vue-next';
+import { BookOpen, CheckSquare, Folder, LayoutGrid } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
+// Temporary hardcoded routes for testing
+const projects = () => '/projects';
+const tasks = () => '/tasks';
 
 const mainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Projects',
+        href: projects(),
+        icon: Folder,
+    },
+    {
+        title: 'Tasks',
+        href: tasks(),
+        icon: CheckSquare,
     },
 ];
 

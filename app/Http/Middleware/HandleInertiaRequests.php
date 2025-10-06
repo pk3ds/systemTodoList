@@ -45,6 +45,16 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'flash' => [
+                'success' => fn() => $request->session()->get('success'),
+                'error' => fn() => $request->session()->get('error'),
+            ],
+            'statusOptions' => [
+                ['value' => 'planned', 'label' => 'Planned'],
+                ['value' => 'on_hold', 'label' => 'On Hold'],
+                ['value' => 'ongoing', 'label' => 'Ongoing'],
+                ['value' => 'done', 'label' => 'Done'],
+            ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }

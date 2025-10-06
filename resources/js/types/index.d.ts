@@ -5,6 +5,16 @@ export interface Auth {
     user: User;
 }
 
+export interface FlashMessages {
+    success?: string;
+    error?: string;
+}
+
+export interface StatusOption {
+    value: string;
+    label: string;
+}
+
 export interface BreadcrumbItem {
     title: string;
     href: string;
@@ -23,6 +33,8 @@ export type AppPageProps<
     name: string;
     quote: { message: string; author: string };
     auth: Auth;
+    flash: FlashMessages;
+    statusOptions: StatusOption[];
     sidebarOpen: boolean;
 };
 

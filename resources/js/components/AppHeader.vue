@@ -34,8 +34,18 @@ import { toUrl, urlIsActive } from '@/lib/utils';
 import { dashboard } from '@/routes';
 import type { BreadcrumbItem, NavItem } from '@/types';
 import { InertiaLinkProps, Link, usePage } from '@inertiajs/vue3';
-import { BookOpen, Folder, LayoutGrid, Menu, Search } from 'lucide-vue-next';
+import {
+    BookOpen,
+    CheckSquare,
+    Folder,
+    LayoutGrid,
+    Menu,
+    Search,
+} from 'lucide-vue-next';
 import { computed } from 'vue';
+// Temporary hardcoded routes for testing
+const projects = () => '/projects';
+const tasks = () => '/tasks';
 
 interface Props {
     breadcrumbs?: BreadcrumbItem[];
@@ -65,6 +75,16 @@ const mainNavItems: NavItem[] = [
         title: 'Dashboard',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Projects',
+        href: projects(),
+        icon: Folder,
+    },
+    {
+        title: 'Tasks',
+        href: tasks(),
+        icon: CheckSquare,
     },
 ];
 
